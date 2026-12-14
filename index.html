@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tutto Bene · Книга меню</title>
   <meta name="description" content="Книга меню ресторана Tutto Bene для официанта: закуски, салаты, супы, горячее, паста, роллы, пицца, десерты, детское меню, соусы и напитки.">
+  <meta name="theme-color" content="#FDF6EC">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,21 +26,24 @@
   </footer>
 
   <script src="js/menu-data.js"></script>
+  <script src="js/render.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const home = document.getElementById("home");
-      home.innerHTML = Object.entries(MENU).map(([key, sec]) => {
-        const count = sec.type === "drinks"
-          ? sec.groups.reduce((s, g) => s + g.items.length, 0) + " позиций"
+    document.addEventListener("DOMContentLoaded", function () {
+      var home = document.getElementById("home");
+      home.innerHTML = Object.entries(MENU).map(function (entry) {
+        var key = entry[0];
+        var sec = entry[1];
+        var count = sec.type === "drinks"
+          ? sec.groups.reduce(function (s, g) { return s + g.items.length; }, 0) + " позиций"
           : sec.dishes.length + " позиций";
-        return `
-          <a class="section-card" href="${key}.html"
-             style="--c1:${sec.colors[0]}; --c2:${sec.colors[1]};">
-            <span class="icon">${sec.icon}</span>
-            <span class="name">${sec.title}</span>
-            <span class="count">${count}</span>
-          </a>
-        `;
+        return (
+          '<a class="section-card" href="pages/' + key + '.html" ' +
+          'style="--c1:' + sec.colors[0] + '; --c2:' + sec.colors[1] + ';">' +
+            '<span class="icon">' + sec.icon + '</span>' +
+            '<span class="name">' + sec.title + '</span>' +
+            '<span class="count">' + count + '</span>' +
+          '</a>'
+        );
       }).join("");
     });
   </script>

@@ -1,6 +1,6 @@
 /* ============================================================
    Tutto Bene — тёплая палитра, комфортная для глаз
-   Картинки блюд: градиент + эмодзи (без внешних URL)
+   Визуал блюд: градиент + эмодзи (без внешних URL)
    ============================================================ */
 :root{
   --bg:        #FDF6EC;
@@ -31,6 +31,7 @@ body{
   position:sticky; top:0; z-index:50;
   background:rgba(253, 246, 236, .92);
   backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
   padding:12px 20px;
   display:flex; flex-wrap:wrap; gap:14px;
@@ -69,6 +70,7 @@ main{max-width:1280px; margin:0 auto; padding:26px 20px 80px;}
   display:grid; place-items:center; font-size:28px;
   background:linear-gradient(135deg, var(--c1, var(--accent)), var(--c2, var(--accent-2)));
   box-shadow:var(--shadow-sm);
+  flex-shrink:0;
 }
 .page-sub{margin:0 0 24px; color:var(--muted); font-size:14px;}
 
